@@ -8,6 +8,8 @@ ENTRY = "I brought you a mouse. You screamed. I brought you a second mouse to ex
 
 
 def main():
+    if not 1 <= len(ENTRY) <= 140:
+        raise SystemExit(f"entry length {len(ENTRY)} outside the 1-140 character gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
